@@ -1,0 +1,92 @@
+TT-INSTALLER DRY-RUN EVIDENCE CAPTURE
+image:  fedora:42
+name:   fedora-42
+date:   2026-08-17T20:10:48Z
+kernel: Linux 6.18.35.2-microsoft-standard-WSL2 x86_64
+
+================ Distribution identification ================
+NAME="Fedora Linux"
+VERSION="42 (Container Image)"
+RELEASE_TYPE=stable
+ID=fedora
+VERSION_ID=42
+VERSION_CODENAME=""
+PLATFORM_ID="platform:f42"
+PRETTY_NAME="Fedora Linux 42 (Container Image)"
+ANSI_COLOR="0;38;2;60;110;180"
+LOGO=fedora-logo-icon
+CPE_NAME="cpe:/o:fedoraproject:fedora:42"
+DEFAULT_HOSTNAME="fedora"
+HOME_URL="https://fedoraproject.org/"
+DOCUMENTATION_URL="https://docs.fedoraproject.org/en-US/fedora/f42/"
+SUPPORT_URL="https://ask.fedoraproject.org/"
+BUG_REPORT_URL="https://bugzilla.redhat.com/"
+REDHAT_BUGZILLA_PRODUCT="Fedora"
+REDHAT_BUGZILLA_PRODUCT_VERSION=42
+REDHAT_SUPPORT_PRODUCT="Fedora"
+REDHAT_SUPPORT_PRODUCT_VERSION=42
+SUPPORT_END=2026-05-13
+VARIANT="Container Image"
+VARIANT_ID=container
+expected platform line: Platform: fedora 42 (dnf)
+
+================ Installer generation checks (test-generation.sh) ================
+generation checks passed
+** generation: PASS
+
+================ Planning unit tests (test-planning.sh) ================
+[0;31m[ERROR] Invalid container runtime option: invalid[0m
+[0;31m[ERROR] Invalid firmware option: invalid[0m
+[0;31m[ERROR] Invalid Python strategy: conda[0m
+[0;31m[ERROR] Invalid reboot option: maybe[0m
+[0;31m[ERROR] Unsupported distribution: arch[0m
+planning unit tests passed
+** unit-tests: PASS
+
+================ Dry-run contract and safety tests (test-dry-run.sh) ================
+dry-run contract, safety, fixture, and negative tests passed
+** contract-tests: PASS
+
+================ Real dry-run preview on this distro ================
+command: ./install.sh --dry-run --versions tests/fixtures/dry-run-dnf.ttis --no-install-studio --no-install-inference-server
+   __                  __                             __
+  / /____  ____  _____/ /_____  _____________  ____  / /_
+ / __/ _ \/ __ \/ ___/ __/ __ \/ ___/ ___/ _ \/ __ \/ __/
+/ /_/  __/ / / (__  ) /_/ /_/ / /  / /  /  __/ / / / /_
+\__/\___/_/ /_/____/\__/\____/_/  /_/   \___/_/ /_/\__/
+
+[0;32m[INFO] Welcome to tenstorrent![0m
+[0;32m[INFO] This is tt-installer version 2026.08.17-17.08.30-2c801d5[0m
+[0;32m[INFO] Log is at /tmp/tenstorrent_install_SJne7N/install.log[0m
+[0;32m[INFO] This script will install drivers and tooling and properly configure your tenstorrent hardware.[0m
+[0;32m[INFO] Version channel: importing state from /repo/tests/fixtures/dry-run-dnf.ttis[0m
+[ttis] valid (schema v1): /repo/tests/fixtures/dry-run-dnf.ttis
+[ttis] WARNING: extra package 'extra-system' (tt_system): not a core package — will attempt to install version 2.3.4
+[ttis] WARNING: extra package 'extra-python' (tt_python): not a core package — will attempt to install version 2.3.4
+[ttis] loaded: fedora 42, schema v1 — non-interactive mode enabled
+DRY-RUN: installation preview
+Action execution: suppressed
+Platform: fedora 42 (dnf)
+Architecture: x86_64
+Kernel: 6.18.35.2-microsoft-standard-WSL2
+Bootstrap packages: none
+System packages: git python3-pip python3-devel dkms cargo rust pipx jq protobuf-compiler
+TT system packages: extra-system-2.3.4 sfpi-1.2.3 tenstorrent-dkms-1.2.3 tenstorrent-tools-1.2.3
+Python packages: extra-python==2.3.4 tt-flash==1.2.3 tt-smi==1.2.3
+HugePages: on
+Firmware: force-flash 1.2.3
+Privileged operations: suppressed (sudo, package manager, DKMS, modprobe, tt-flash, reboot)
+Containers: runtime=podman present=0 command=podman
+Metalium image: ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-amd64:latest-rc (deferred until first wrapper run)
+Metalium Models image: ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-models-amd64:latest-rc (disabled)
+Forge image: ghcr.io/tenstorrent/tt-xla-slim:latest (disabled)
+Inference Server: off
+Studio: off
+Python strategy: system-python
+Reboot: suppressed (never)
+Export: suppressed
+
+** smoke (real dry-run on fedora-42): PASS (exit=0)
+
+RESULT: PASS
+CAPTURE_COMPLETE: fedora-42
